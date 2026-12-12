@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia de Uso — RCS Churrasquinho CRM & WhatsApp IA</title>
+    <meta
+      name="description"
+      content="Guia interativo passo a passo do RCS Churrasquinho: Cardápio Público, Kanban de Pedidos, Evolution API, Anti-Ban e Fluxo WhatsApp IA."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('brasaviva_theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      :root {
+        --font-sans: "Urbanist", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        --bg: #EFECE6;
+        --card: #FFFFFF;
+        --card-2: #F7F5F0;
+        --well: #ECE8E0;
+        --noir: #161413;
+        --noir-fg: #FAF6F0;
+
+        --ink: #161513;
+        --ink-2: #44403B;
+        --ink-3: #706B63;
+
+        --accent: #D94626;
+        --accent-hover: #BF3A1D;
+        --accent-soft: rgba(217, 70, 38, 0.11);
+        --accent-text: #B8371B;
+
+        --good: #1D8252;
+        --good-soft: rgba(29, 130, 82, 0.12);
+        --warn: #B86D14;
+        --warn-soft: rgba(184, 109, 20, 0.13);
+
+        --line: rgba(22, 21, 19, 0.09);
+        --line-2: rgba(22, 21, 19, 0.16);
+        --shadow: 0 1px 2px rgba(20, 18, 16, 0.05), 0 8px 24px rgba(20, 18, 16, 0.05);
+
+        --scroll-track: #E8E4DC;
+        --scroll-thumb: rgba(22, 21, 19, 0.22);
+      }
+
+      html.dark {
+        --bg: #111214;
+        --card: #191B1F;
+        --card-2: #21242A;
+        --well: #141619;
+        --noir: #0C0D0F;
+        --noir-fg: #F5F2EC;
+
+        --ink: #F2F0EC;
+        --ink-2: #C2BEB6;
+        --ink-3: #8F8B84;
+
+        --accent: #F05B3A;
+        --accent-hover: #FF6E4D;
+        --accent-soft: rgba(240, 91, 58, 0.16);
+        --accent-text: #FF876B;
+
+        --good: #3CC68A;
+        --good-soft: rgba(60, 198, 138, 0.16);
+        --warn: #F2A93B;
+        --warn-soft: rgba(242, 169, 59, 0.16);
+
+        --line: rgba(255, 255, 255, 0.09);
+        --line-2: rgba(255, 255, 255, 0.16);
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+
+        --scroll-track: #141619;
+        --scroll-thumb: rgba(255, 255, 255, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+        scrollbar-width: thin;
+        scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+      }
+
+      *::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+
+      *::-webkit-scrollbar-track {
+        background: var(--scroll-track);
+      }
+
+      *::-webkit-scrollbar-thumb {
+        background: var(--scroll-thumb);
+        border-radius: 999px;
+        border: 2px solid var(--scroll-track);
+      }
+
+      *::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-family: var(--font-sans);
+        background: var(--bg);
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        font-size: 15px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      code,
+      .mono {
+        font-family: var(--font-mono);
+        font-size: 0.86em;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: color-mix(in srgb, var(--bg) 90%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar-inner {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 16px;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 15px;
+        border-radius: 11px;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--line-2);
+        background: var(--card);
+        color: var(--ink);
+        transition: background 0.16s ease, border-color 0.16s ease;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        background: var(--card-2);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        border-color: transparent;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .layout {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 28px 20px 80px;
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 86px;
+        background: var(--card);
+        border-radius: 20px;
+        padding: 18px;
+        box-shadow: inset 0 0 0 1px var(--line), var(--shadow);
+      }
+
+      .toc-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        color: var(--ink-3);
+        margin: 0 0 10px 8px;
+      }
+
+      .toc-search {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line-2);
+        background: var(--card-2);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 13px;
+        margin-bottom: 12px;
+        outline: none;
+      }
+
+      .toc-search:focus {
+        border-color: var(--accent);
+      }
+
+      .toc-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .toc-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink-2);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .toc-link:hover,
+      .toc-link.active {
+        background: var(--accent-soft);
+        color: var(--accent-text);
+      }
+
+      .content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        min-width: 0;
+      }
+
+      .hero {
+        background: var(--noir);
+        color: var(--noir-fg);
+        border-radius: 24px;
+        padding: 36px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), var(--shadow);
+      }
+
+      .hero-kicker {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #FF9B82;
+        margin: 0 0 10px;
+      }
+
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: clamp(26px, 4vw, 38px);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 680px;
+        color: rgba(250, 246, 240, 0.8);
+        font-size: 15.5px;
+      }
+
+      .hero-meta {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+        font-size: 13px;
+        color: rgba(250, 246, 240, 0.85);
+      }
+
+      .hero-meta strong {
+        color: #fff;
+        font-family: var(--font-mono);
+      }
+
+      .guide-section {
+        background: var(--card);
+        border-radius: 22px;
+        padding: 28px;
+        box-shadow: inset 0 0 0 1px var(--line), var(--shadow);
+        scroll-margin-top: 86px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+
+      .section-num {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent-text);
+        background: var(--accent-soft);
+        padding: 4px 10px;
+        border-radius: 8px;
+      }
+
+      .guide-section h2 {
+        margin: 0;
+        font-size: 21px;
+        letter-spacing: -0.02em;
+      }
+
+      .guide-section p {
+        color: var(--ink-2);
+        margin: 0 0 14px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .subcard {
+        background: var(--card-2);
+        border-radius: 15px;
+        padding: 16px;
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+
+      .subcard h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        color: var(--ink);
+      }
+
+      .subcard p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--ink-2);
+      }
+
+      .steps {
+        list-style: none;
+        padding: 0;
+        margin: 14px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .steps li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--card-2);
+        box-shadow: inset 0 0 0 1px var(--line);
+        font-size: 14px;
+        color: var(--ink-2);
+      }
+
+      .step-idx {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 12px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .callout {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--good-soft);
+        color: var(--ink);
+        border-left: 3px solid var(--good);
+        font-size: 13.5px;
+      }
+
+      .callout.warn {
+        background: var(--warn-soft);
+        border-left-color: var(--warn);
+      }
+
+      .code-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 13.5px;
+      }
+
+      .code-table th,
+      .code-table td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .code-table th {
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-3);
+      }
+
+      .node-flow {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .node-box {
+        background: var(--card-2);
+        border-radius: 14px;
+        padding: 14px 12px;
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+
+      .node-box .n-step {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--accent-text);
+      }
+
+      .node-box h4 {
+        margin: 4px 0 4px;
+        font-size: 13.5px;
+      }
+
+      .node-box p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--ink-3);
+        line-height: 1.4;
+      }
+
+      @media (max-width: 960px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .toc {
+          position: static;
+        }
+        .node-flow {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          padding: 24px;
+        }
+        .guide-section {
+          padding: 20px;
+        }
+        .grid-2,
+        .node-flow {
+          grid-template-columns: 1fr;
+        }
+        .topbar-inner {
+          padding: 0 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/#/app" class="brand">
+          <span class="brand-mark">B</span>
+          <span>RCS Churrasquinho · Guia de Uso</span>
+        </a>
+        <div class="topbar-actions">
+          <button type="button" id="themeToggle" class="btn" aria-label="Alternar tema">
+            <span id="themeLabel">Modo Escuro</span>
+          </button>
+          <a href="/#/app" class="btn btn-primary">Voltar ao Painel</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="toc" aria-label="Navegação do guia">
+        <p class="toc-title">Módulos do Sistema</p>
+        <input
+          type="search"
+          id="guideSearch"
+          class="toc-search"
+          placeholder="Filtrar tópico (ex: Anti-Ban, PIX)..."
+          aria-label="Filtrar tópicos do guia"
+        />
+        <ul class="toc-list" id="tocList">
+          <li><a class="toc-link active" href="#primeiros-passos">1. Acesso & Demonstração</a></li>
+          <li><a class="toc-link" href="#pedidos-kanban">2. Pedidos & Kanban</a></li>
+          <li><a class="toc-link" href="#cardapio-loja">3. Cardápio & Loja Pública</a></li>
+          <li><a class="toc-link" href="#clientes-crm">4. Clientes CRM</a></li>
+          <li><a class="toc-link" href="#evolution-config">5. Evolution API & Instâncias</a></li>
+          <li><a class="toc-link" href="#disparos-antiban">6. Disparos & 7 Camadas Anti-Ban</a></li>
+          <li><a class="toc-link" href="#fluxo-ia">7. Fluxo WhatsApp IA (5 Nós)</a></li>
+          <li><a class="toc-link" href="#agente-kb">8. Agente OpenAI & Base</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <section class="hero reveal">
+          <p class="hero-kicker">Manual Operacional Interativo</p>
+          <h1>Domine o RCS Churrasquinho do primeiro espetinho ao atendimento 100% automatizado no WhatsApp</h1>
+          <p>
+            Este guia explica passo a passo como configurar sua churrascaria, publicar seu cardápio
+            online, conectar sua instância da Evolution API com proteção Anti-Ban e ativar o
+            atendente com Inteligência Artificial sincronizado ao seu cardápio e taxas de entrega.
+          </p>
+          <div class="hero-meta">
+            <span><strong>8</strong> Módulos integrados</span>
+            <span><strong>7</strong> Camadas Anti-Ban</span>
+            <span><strong>5</strong> Nós no Fluxo IA</span>
+            <span>Atalho desktop: tecla <strong>[</strong> recolhe o menu lateral</span>
+          </div>
+        </section>
+
+        <!-- 1 -->
+        <article id="primeiros-passos" class="guide-section reveal" data-keywords="login cadastro demonstracao conta workspace onboarding">
+          <div class="section-header">
+            <h2>1. Acesso, Cadastro e Modo Demonstração</h2>
+            <span class="section-num">PASSO 01</span>
+          </div>
+          <p>
+            O RCS Churrasquinho separa totalmente contas reais do ambiente de demonstração para que você
+            possa testar cada recurso com segurança antes de atender clientes reais.
+          </p>
+          <div class="grid-2">
+            <div class="subcard">
+              <h3>Explorar Demonstração</h3>
+              <p>
+                Na tela de login, clique em <strong>Explorar Demonstração</strong> para navegar pelo
+                CRM e pela loja pública <code>/#/loja/brasa-demo</code> com pedidos, espetinhos e
+                conversas de exemplo em memória.
+              </p>
+            </div>
+            <div class="subcard">
+              <h3>Criar Conta da Churrascaria</h3>
+              <p>
+                Clique na aba <strong>Criar Conta</strong>, informe nome da loja, e-mail e senha.
+                Seu espaço multi-tenant é criado automaticamente no Supabase com isolamento completo.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article id="pedidos-kanban" class="guide-section reveal" data-keywords="pedidos kanban preparo entrega whatsapp status balcao">
+          <div class="section-header">
+            <h2>2. Pedidos em Tempo Real (Kanban da Churrasqueira)</h2>
+            <span class="section-num">PASSO 02</span>
+          </div>
+          <p>
+            Todos os pedidos vindos da <strong>Página Pública</strong>, do <strong>WhatsApp IA</strong>
+            ou lançados manualmente no balcão caem automaticamente no quadro Kanban.
+          </p>
+          <ol class="steps">
+            <li>
+              <span class="step-idx">1</span>
+              <span><strong>Acompanhe as 4 etapas:</strong> <em>Novo</em> → <em>Em Preparo</em> → <em>Em Entrega</em> → <em>Entregue</em>.</span>
+            </li>
+            <li>
+              <span class="step-idx">2</span>
+              <span><strong>Notificação automática no WhatsApp:</strong> Ao avançar um pedido de coluna, o sistema dispara a mensagem configurada no template daquela etapa via Evolution API.</span>
+            </li>
+            <li>
+              <span class="step-idx">3</span>
+              <span><strong>Pedido rápido no balcão:</strong> Use o botão <em>Novo Pedido</em> para lançar pedidos por telefone ou presenciais com cálculo instantâneo de subtotal e taxa.</span>
+            </li>
+          </ol>
+        </article>
+
+        <!-- 3 -->
+        <article id="cardapio-loja" class="guide-section reveal" data-keywords="cardapio produtos fotos upload acompanhamentos gratis loja publica delivery frete">
+          <div class="section-header">
+            <h2>3. Cardápio na Brasa & Página Pública de Pedidos</h2>
+            <span class="section-num">PASSO 03</span>
+          </div>
+          <p>
+            Cada item cadastrado no painel aparece instantaneamente na vitrine pública
+            <code>/#/loja/seu-slug</code> e também alimenta o contexto do Agente IA no WhatsApp.
+          </p>
+          <div class="grid-2">
+            <div class="subcard">
+              <h3>Fotos & Acompanhamentos Grátis</h3>
+              <p>
+                Envie fotos reais dos espetinhos diretamente do computador (salvas no bucket
+                <code>bv-media</code>) e defina quantos acompanhamentos gratuitos cada item inclui
+                (ex.: 2 grátis entre farofa, vinagrete e mandioca).
+              </p>
+            </div>
+            <div class="subcard">
+              <h3>Taxas por Bairro & Frete Grátis</h3>
+              <p>
+                Em <strong>Configurações → Dados da Loja</strong>, cadastre seus bairros com valor e
+                tempo estimado, além do valor mínimo para liberar frete grátis automaticamente na sacola.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article id="clientes-crm" class="guide-section reveal" data-keywords="clientes crm telefone sanitizacao ddd 55 boas vindas">
+          <div class="section-header">
+            <h2>4. Clientes CRM & Sanitização Brasileira (+55)</h2>
+            <span class="section-num">PASSO 04</span>
+          </div>
+          <p>
+            Todo número cadastrado no CRM, na loja pública ou em campanhas passa automaticamente
+            pela função <code>sanitizePhoneNumber</code> antes de salvar ou disparar mensagens.
+          </p>
+          <table class="code-table">
+            <thead>
+              <tr>
+                <th>Entrada digitada</th>
+                <th>Resultado sanitizado</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">(11) 99999-1234</td>
+                <td class="mono">5511999991234</td>
+                <td>Válido (DDI 55 adicionado)</td>
+              </tr>
+              <tr>
+                <td class="mono">1133334444</td>
+                <td class="mono">551133334444</td>
+                <td>Válido (Fixo 12 dígitos)</td>
+              </tr>
+              <tr>
+                <td class="mono">+55 21 98888-7777</td>
+                <td class="mono">5521988887777</td>
+                <td>Válido (Limpeza de símbolos)</td>
+              </tr>
+              <tr>
+                <td class="mono">99999-1234 (sem DDD)</td>
+                <td class="mono">—</td>
+                <td>Rejeitado automaticamente</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- 5 -->
+        <article id="evolution-config" class="guide-section reveal" data-keywords="evolution api apikey baseurl instancia listar selecionar webhook">
+          <div class="section-header">
+            <h2>5. Conexão Evolution API (v2/v1) & Instâncias</h2>
+            <span class="section-num">PASSO 05</span>
+          </div>
+          <p>
+            Abra <strong>Configurações → Evolution API</strong> para vincular seu servidor Evolution
+            API ao RCS Churrasquinho. O painel opera em modo <strong>somente leitura de instâncias</strong>
+            (apenas lista e seleciona instâncias existentes, sem criar ou remover conexões).
+          </p>
+          <ol class="steps">
+            <li>
+              <span class="step-idx">1</span>
+              <span>Informe a <strong>BaseURL</strong> HTTPS da sua Evolution API e a <strong>API Key Global</strong>.</span>
+            </li>
+            <li>
+              <span class="step-idx">2</span>
+              <span>Clique em <strong>Listar Instâncias</strong> para consultar <code>GET /instance/fetchInstances</code> diretamente pelo servidor seguro.</span>
+            </li>
+            <li>
+              <span class="step-idx">3</span>
+              <span>Selecione a instância conectada (status <code>open</code>) e salve as configurações.</span>
+            </li>
+          </ol>
+          <div class="callout">
+            Suas credenciais da Evolution API ficam armazenadas exclusivamente no banco do seu tenant
+            e nunca são expostas no código do navegador.
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article id="disparos-antiban" class="guide-section reveal" data-keywords="disparos massa individual antiban spintax horario silencioso limite diario">
+          <div class="section-header">
+            <h2>6. Central de Disparos & Proteção Anti-Ban (7 Camadas)</h2>
+            <span class="section-num">PASSO 06</span>
+          </div>
+          <p>
+            No menu <strong>Disparos & Anti-Ban</strong> você envia avisos individuais, executa
+            campanhas em massa pausáveis, ajusta gatilhos automáticos por evento e acompanha todo o
+            histórico na tabela <code>bv_messages</code>.
+          </p>
+          <div class="grid-2">
+            <div class="subcard">
+              <h3>7 Camadas de Proteção</h3>
+              <p>
+                1) Delay aleatório entre envios · 2) Pausa automática em lotes · 3) Limite por hora ·
+                4) Limite diário · 5) Horário silencioso (BRT) · 6) Simulação de digitação
+                (<code>composing</code>) · 7) Spintax <code>{Oi|Olá|Fala}</code> + deduplicação por
+                janela de horas.
+              </p>
+            </div>
+            <div class="subcard">
+              <h3>Disparos por Evento</h3>
+              <p>
+                Ative avisos automáticos para: <strong>Novo Cliente</strong>, <strong>Pedido Criado</strong>,
+                <strong>Em Preparo</strong>, <strong>Saiu para Entrega</strong> e <strong>Entregue</strong>
+                com variáveis dinâmicas <code>{nome}</code>, <code>{codigo}</code> e <code>{total}</code>.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article id="fluxo-ia" class="guide-section reveal" data-keywords="workflow fluxo 5 nos webhook simulador pedido automatico order json">
+          <div class="section-header">
+            <h2>7. Fluxo de Atendimento WhatsApp IA (5 Nós)</h2>
+            <span class="section-num">PASSO 07</span>
+          </div>
+          <p>
+            Em <strong>Fluxo IA (5 Nós)</strong>, cada mensagem recebida no webhook da Evolution API
+            percorre cinco etapas encadeadas, capazes de consultar seu cardápio real e criar pedidos
+            no Kanban automaticamente.
+          </p>
+          <div class="node-flow">
+            <div class="node-box">
+              <span class="n-step">NÓ 01</span>
+              <h4>Gatilho Webhook</h4>
+              <p>Recebe <code>MESSAGES_UPSERT</code> da Evolution API e ignora grupos/ecos.</p>
+            </div>
+            <div class="node-box">
+              <span class="n-step">NÓ 02</span>
+              <h4>Contexto Vivo</h4>
+              <p>Carrega produtos ativos, preços, taxas por bairro e Base de Conhecimento.</p>
+            </div>
+            <div class="node-box">
+              <span class="n-step">NÓ 03</span>
+              <h4>Agente OpenAI</h4>
+              <p>Responde com o tom da marca e confirma itens, endereço e pagamento.</p>
+            </div>
+            <div class="node-box">
+              <span class="n-step">NÓ 04</span>
+              <h4>Criar Pedido</h4>
+              <p>Extrai <code>&lt;ORDER_JSON&gt;</code> e registra no Kanban como <em>WhatsApp IA</em>.</p>
+            </div>
+            <div class="node-box">
+              <span class="n-step">NÓ 05</span>
+              <h4>Resposta & Log</h4>
+              <p>Envia resposta humanizada via Evolution API e grava histórico completo.</p>
+            </div>
+          </div>
+          <div class="callout warn">
+            Use o <strong>Simulador de Atendimento IA</strong> dentro da tela do Fluxo para conversar
+            com o agente em tempo real e validar o JSON de pedido antes de ligar o webhook em produção.
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article id="agente-kb" class="guide-section reveal" data-keywords="agente ia openai gpt base conhecimento prompt temperatura chave pix">
+          <div class="section-header">
+            <h2>8. Agente OpenAI & Base de Conhecimento</h2>
+            <span class="section-num">PASSO 08</span>
+          </div>
+          <p>
+            Em <strong>Agente IA & Base</strong>, personalize o cérebro do atendimento da sua
+            churrascaria sem escrever uma linha de código.
+          </p>
+          <ol class="steps">
+            <li>
+              <span class="step-idx">1</span>
+              <span><strong>Credencial e Modelo:</strong> Cole sua chave OpenAI (<code>sk-...</code>), escolha o modelo (recomendado: <code>gpt-4o-mini</code> ou <code>gpt-4.1-mini</code>) e ajuste a criatividade.</span>
+            </li>
+            <li>
+              <span class="step-idx">2</span>
+              <span><strong>Sincronização Automática:</strong> Mantenha ativa a opção de sincronizar cardápio e taxas para que o agente nunca informe valores desatualizados.</span>
+            </li>
+            <li>
+              <span class="step-idx">3</span>
+              <span><strong>Base de Conhecimento:</strong> Cadastre regras extras como chave PIX, política de combos, horário de pico ou promoções de terça-feira.</span>
+            </li>
+          </ol>
+        </article>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var html = document.documentElement;
+        var toggleBtn = document.getElementById('themeToggle');
+        var themeLabel = document.getElementById('themeLabel');
+
+        function syncThemeLabel() {
+          var isDark = html.classList.contains('dark');
+          themeLabel.textContent = isDark ? 'Modo Claro' : 'Modo Escuro';
+        }
+        syncThemeLabel();
+
+        toggleBtn.addEventListener('click', function () {
+          var nextDark = !html.classList.contains('dark');
+          html.classList.toggle('dark', nextDark);
+          try {
+            localStorage.setItem('brasaviva_theme', nextDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncThemeLabel();
+        });
+
+        // Search filter for sections
+        var searchInput = document.getElementById('guideSearch');
+        var sections = Array.prototype.slice.call(document.querySelectorAll('.guide-section'));
+        var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+
+        searchInput.addEventListener('input', function () {
+          var term = searchInput.value.trim().toLowerCase();
+          sections.forEach(function (sec) {
+            var text = (sec.textContent + ' ' + (sec.getAttribute('data-keywords') || '')).toLowerCase();
+            sec.style.display = !term || text.indexOf(term) !== -1 ? '' : 'none';
+          });
+        });
+
+        // Active TOC link on scroll
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var id = '#' + entry.target.id;
+                tocLinks.forEach(function (link) {
+                  link.classList.toggle('active', link.getAttribute('href') === id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-18% 0px -65% 0px' },
+        );
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+
+        // GSAP entrance animations (with graceful fallback)
+        if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          window.gsap.from('.reveal', {
+            opacity: 0,
+            y: 18,
+            duration: 0.55,
+            stagger: 0.06,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
