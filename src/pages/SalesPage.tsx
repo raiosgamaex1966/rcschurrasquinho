@@ -287,7 +287,7 @@ export function SalesPage() {
             <div className="bv-card overflow-hidden p-2.5 bg-[var(--noir)] border-0 shadow-xl">
               <div className="relative rounded-[14px] overflow-hidden aspect-[16/10]">
                 <img
-                  src="/og-rcs-churrasquinho.jpg"
+                  src="/og-rcs-churrasquinho.jpg?v=2"
                   alt="RCS Churrasquinho na brasa"
                   className="w-full h-full object-cover"
                 />
